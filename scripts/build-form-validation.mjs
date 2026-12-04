@@ -12,6 +12,6 @@ await build({
       formats: ['iife'],
       fileName: () => 'form-validation.js',
     },
-    minify: false,
+    minify: true,
   },
 });

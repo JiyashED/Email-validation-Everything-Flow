@@ -1,23 +1,31 @@
 import { getCountries, getCountryCallingCode, isValidPhoneNumber } from "libphonenumber-js/max";
 import "./form-validation-core.js";
 
+let cachedRegions;
+
 function initPhone(form) {
   const countryList = form.querySelector('[data-phone-countries]');
   const codeList = form.querySelector('[data-phone-codes]');
   if (!countryList || !codeList || form.dataset.phoneReady) return;
   form.dataset.phoneReady = 'true';
-  const names = new Intl.DisplayNames(['en'], { type: 'region' });
-  const regions = getCountries().map(iso => ({ iso, name: names.of(iso) || iso, code: '+' + getCountryCallingCode(iso) })).sort((a, b) => a.name.localeCompare(b.name));
-  regions.forEach(region => {
+  if (!cachedRegions) {
+    const names = new Intl.DisplayNames(['en'], { type: 'region' });
+    cachedRegions = getCountries().map(iso => ({ iso, name: names.of(iso) || iso, code: '+' + getCountryCallingCode(iso) })).sort((a, b) => a.name.localeCompare(b.name));
+  }
+  const countryFragment = document.createDocumentFragment();
+  const codeFragment = document.createDocumentFragment();
+  cachedRegions.forEach(region => {
     const countryOption = new Option(region.name);
     countryOption.dataset.iso = region.iso;
     countryOption.dataset.code = region.code;
-    countryList.append(countryOption);
+    countryFragment.append(countryOption);
     const codeOption = new Option(`${region.name} (${region.code})`);
     codeOption.dataset.iso = region.iso;
     codeOption.dataset.code = region.code;
-    codeList.append(codeOption);
+    codeFragment.append(codeOption);
   });
+  countryList.append(countryFragment);
+  codeList.append(codeFragment);
   const country = form.querySelector('[data-phone-country]');
   const code = form.querySelector('[data-phone-code]');
   const phone = form.querySelector('[data-phone-number]');
@@ -53,7 +61,7 @@ function initPhone(form) {
     function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; }
     function show(filter = '') {
       const matches = options.filter((option) => option.value.toLowerCase().includes(filter.toLowerCase()));
-      list.replaceChildren();
+      const fragment = document.createDocumentFragment();
       matches.forEach((option) => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -69,14 +77,15 @@ function initPhone(form) {
           close();
           input.focus();
         });
-        list.append(button);
+        fragment.append(button);
       });
       if (!matches.length) {
         const empty = document.createElement('div');
         empty.className = 'contact-example_empty';
         empty.textContent = 'No countries found';
-        list.append(empty);
+        fragment.append(empty);
       }
+      list.replaceChildren(fragment);
       list.hidden = false;
       input.setAttribute('aria-expanded', 'true');
     }
