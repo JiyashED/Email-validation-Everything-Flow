@@ -1,0 +1,8 @@
+[data-validate-field] { position: relative; }
+[data-phone-options] { position: absolute; z-index: 100; top: 100%; left: 0; right: 0; max-height: 15rem; overflow-y: auto; margin-top: .25rem; padding: .35rem; border: 1px solid #dfe2da; border-radius: .35rem; background: #fff; box-shadow: 0 .75rem 2rem #252a211c; }
+[data-phone-options][hidden], [data-validate-error][hidden], [data-validate-icon][hidden] { display: none; }
+.contact-example_option { display: block; width: 100%; border: 0; border-radius: .2rem; background: transparent; padding: .7rem .75rem; text-align: left; color: #242620; font: inherit; font-size: .875rem; cursor: pointer; }
+.contact-example_option:hover, .contact-example_option.is-active { background: #f0f3ec; }
+.contact-example_empty { padding: .8rem; color: #7a7e74; font-size: .875rem; }
+[data-validate-field].is-invalid input, [data-validate-field].is-invalid select, [data-validate-field].is-invalid textarea { border-color: #c54e45; }
+[data-validate-error] { color: #c54e45; font-size: .875rem; }

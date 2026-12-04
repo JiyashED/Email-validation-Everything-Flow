@@ -1,0 +1,81 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+const { render = true } = Astro.props;
+---
+{render && <div class="contact-example_wrap">
+  <div class="contact-example_card">
+    <div class="contact-example_intro">
+      <div class="contact-example_badge"><span></span> LIVE FORM EXAMPLE</div>
+      <h1>Let's start a<br /><em>conversation.</em></h1>
+      <p>Have something in mind? Tell us a little about yourself and we’ll take it from there.</p>
+    </div>
+    <form class="contact-example_form" data-validate-form data-demo-form>
+      <div class="contact-example_fields">
+        <div class="contact-example_field" data-validate-field><label for="first-name">First name <span>*</span></label><input id="first-name" name="first-name" type="text" autocomplete="given-name" placeholder="Jane" data-validate aria-describedby="first-error" /><p class="contact-example_error" id="first-error" data-validate-error hidden></p></div>
+        <div class="contact-example_field" data-validate-field><label for="last-name">Last name <span>*</span></label><input id="last-name" name="last-name" type="text" autocomplete="family-name" placeholder="Smith" data-validate aria-describedby="last-error" /><p class="contact-example_error" id="last-error" data-validate-error hidden></p></div>
+        <div class="contact-example_field contact-example_full" data-validate-field><label for="email">Email address <span>*</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com" data-validate aria-describedby="email-error" /><p class="contact-example_error" id="email-error" data-validate-error hidden></p></div>
+        <div class="contact-example_field contact-example_full" data-validate-field><label for="business-email">Business email <span>*</span></label><input id="business-email" name="business-email" type="email" placeholder="jane@company.com" data-validate="business-email" aria-describedby="business-email-error" /><p class="contact-example_error" id="business-email-error" data-validate-error hidden></p></div>
+        <div class="contact-example_field contact-example_full" data-validate-field><label for="country">Country <span>*</span></label><input id="country" name="country" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="country-options" placeholder="Select or search country" autocomplete="off" data-validate data-phone-country aria-describedby="country-error" /><div class="contact-example_options" id="country-options" data-phone-options="country-options" role="listbox" hidden></div><datalist data-phone-countries></datalist><p class="contact-example_error" id="country-error" data-validate-error hidden></p></div>
+        <div class="contact-example_field" data-validate-field><label for="country-code">Country code <span>*</span></label><input id="country-code" name="country-code" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="code-options" placeholder="Select or search country code" autocomplete="off" data-validate data-phone-code aria-describedby="code-error" /><div class="contact-example_options" id="code-options" data-phone-options="code-options" role="listbox" hidden></div><datalist data-phone-codes></datalist><input type="hidden" name="dial-code" data-dial-code /><p class="contact-example_error" id="code-error" data-validate-error hidden></p></div>
+        <div class="contact-example_field" data-validate-field><label for="phone">Contact number <span>*</span></label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Phone number" maxlength="15" data-validate data-phone-number aria-describedby="phone-error" /><p class="contact-example_error" id="phone-error" data-validate-error hidden></p></div>
+        <div class="contact-example_field contact-example_full" data-validate-field><label for="source">How did you hear about us? <span>*</span></label><select id="source" name="source" data-validate aria-describedby="source-error"><option value="">Select an option</option><option>Google search</option><option>ChatGPT or another AI assistant</option><option>LinkedIn</option><option>An event or webinar</option><option>Other</option></select><p class="contact-example_error" id="source-error" data-validate-error hidden></p></div>
+      </div>
+      <div class="contact-example_consent" data-validate-field><label><input type="checkbox" name="consent" data-validate aria-describedby="consent-error" /> <span>I agree to be contacted about my enquiry.</span></label><p class="contact-example_error" id="consent-error" data-validate-error hidden></p></div>
+      <div class="contact-example_captcha" data-validate-recaptcha="Please complete the reCAPTCHA."><div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div><p class="contact-example_error" data-validate-error hidden></p></div>
+      <button class="contact-example_submit" type="submit">Send message <span aria-hidden="true">↗</span></button>
+      <p class="contact-example_success" role="status" hidden>All done! The form passed validation. This is a demo, so no message was sent.</p>
+    </form>
+  </div>
+  <p class="contact-example_footer">AN EXAMPLE BY <strong>EVERYTHING FLOW</strong><span>✳</span></p>
+</div>}
+<script>
+  document.querySelector<HTMLFormElement>('[data-demo-form]')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const success = document.querySelector<HTMLElement>('.contact-example_success');
+    if (success) success.hidden = false;
+  });
+</script>
+<style is:global>
+@layer components {
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f3f2ee; color: #242620; font-family: Arial, sans-serif; }
+  .contact-example_wrap { min-height: 100svh; padding: 5rem 1.5rem 2rem; }
+  .contact-example_card { max-width: 48rem; margin: auto; background: #fff; border: .0625rem solid #e6e5de; border-radius: .75rem; padding: 3.75rem 4.25rem; box-shadow: 0 1rem 3rem #26291d08; }
+  .contact-example_badge { display: inline-flex; gap: .5rem; align-items: center; padding: .55rem .7rem; border: .0625rem solid #e6e8df; border-radius: .3rem; color: #747c69; font-size: .625rem; font-weight: 700; letter-spacing: .1em; }
+  .contact-example_badge span { width: .4rem; height: .4rem; border-radius: 50%; background: #87a46c; }
+  .contact-example_intro h1 { margin: 1.6rem 0 1rem; font-family: Georgia, serif; font-weight: 400; font-size: clamp(2.9rem, 6vw, 4.5rem); line-height: 1.03; letter-spacing: -.045em; }
+  .contact-example_intro h1 em { color: #839b70; font-weight: 400; }
+  .contact-example_intro p { max-width: 36ch; margin: 0; color: #7a7e74; font-size: .95rem; line-height: 1.65; }
+  .contact-example_form { margin-top: 2.75rem; }
+  .contact-example_fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1.45rem 1.15rem; }
+  .contact-example_full { grid-column: 1 / -1; }
+  .contact-example_field { position: relative; }
+  .contact-example_options { position: absolute; z-index: 5; top: 100%; left: 0; right: 0; max-height: 15rem; overflow-y: auto; margin-top: .25rem; padding: .35rem; border: .0625rem solid #e0e2da; border-radius: .35rem; background: white; box-shadow: 0 .75rem 2rem #252a211c; }
+  .contact-example_options[hidden] { display: none; }
+  .contact-example_option { display: block; width: 100%; border: 0; border-radius: .2rem; background: transparent; padding: .7rem .75rem; text-align: left; color: #242620; font: inherit; font-size: .85rem; cursor: pointer; }
+  .contact-example_option:hover, .contact-example_option.is-active { background: #f0f3ec; }
+  .contact-example_empty { padding: .8rem; color: #7a7e74; font-size: .85rem; }
+  .contact-example_field label { display: block; margin-bottom: .6rem; font-size: .8rem; font-weight: 700; }
+  .contact-example_field label span { color: #9ca990; }
+  .contact-example_field input, .contact-example_field select { width: 100%; min-height: 3.35rem; border: .0625rem solid #e4e5de; border-radius: .3rem; background: #fafbf8; color: #242620; font: inherit; font-size: .88rem; padding: .9rem 1rem; outline: none; }
+  .contact-example_field input::placeholder { color: #adb1a8; }
+  .contact-example_field select { appearance: auto; color: #747a70; }
+  .contact-example_field input:focus, .contact-example_field select:focus { border-color: #809a6e; box-shadow: 0 0 0 .2rem #8fae7926; }
+  .contact-example_field.is-invalid input, .contact-example_field.is-invalid select { border-color: #d96f65; background: #fffafa; }
+  .contact-example_error { margin: .45rem 0 0; color: #c54e45; font-size: .75rem; line-height: 1.4; }
+  .contact-example_consent { margin-top: 1.7rem; }
+  .contact-example_consent label { display: flex; align-items: flex-start; gap: .65rem; color: #62675d; font-size: .82rem; line-height: 1.5; }
+  .contact-example_consent input { width: 1rem; height: 1rem; margin: .1rem 0 0; accent-color: #6e8a5d; flex: none; }
+  .contact-example_captcha { margin-top: 1.5rem; }
+  .contact-example_submit { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 1.8rem; padding: 1.1rem 1.2rem; border: 0; border-radius: .3rem; color: white; background: #252a21; font-size: .85rem; font-weight: 700; cursor: pointer; }
+  .contact-example_submit:hover { background: #506448; }
+  .contact-example_submit span { font-size: 1.2rem; font-weight: 400; }
+  .contact-example_success { color: #506f42; font-size: .85rem; line-height: 1.5; }
+  .contact-example_footer { max-width: 48rem; margin: 1.5rem auto 0; color: #a1a59b; font-size: .6rem; letter-spacing: .1em; }
+  .contact-example_footer strong { color: #777e6e; } .contact-example_footer span { float: right; font-size: 1rem; }
+  @media (max-width: 48rem) { .contact-example_wrap { padding: 1.5rem 1rem; } .contact-example_card { padding: 2rem 1.5rem; } .contact-example_fields { grid-template-columns: 1fr; } .contact-example_full { grid-column: auto; } }
+}
+</style>

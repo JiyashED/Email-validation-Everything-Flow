@@ -19,6 +19,7 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.14",
+    "libphonenumber-js": "^1.13.18",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
