@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "defaultTarget": "all",
+  "githubAccount": "",
+  "hosting": {
+    "provider": "vercel",
+    "organizationId": "team_taUp2x9otVvIZSPXkF9cUunn",
+    "projectId": "prj_6tjPheVNroG10eQ3Q0V33pppMOus"
+  },
+  "buildScript": "build",
+  "beforePublish": [],
+  "afterPublish": [],
+  "publishedSite": {
+    "hosting": {
+      "provider": "vercel",
+      "organizationId": "team_taUp2x9otVvIZSPXkF9cUunn",
+      "projectId": "prj_6tjPheVNroG10eQ3Q0V33pppMOus"
+    },
+    "source": "discovered",
+    "url": "https://email-validation-everything-flow.vercel.app"
+  }
+}
