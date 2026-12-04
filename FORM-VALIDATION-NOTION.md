@@ -9,8 +9,8 @@ Open the live example at [https://email-validation-everything-flow.vercel.app/](
 The example demonstrates a regular email field, business email field, searchable country and country-code dropdowns, phone number validation, a consent checkbox, and reCAPTCHA.
 
 - **Live example:** [Open the form](https://email-validation-everything-flow.vercel.app/)
-- **JavaScript:** [form-validation.js](https://email-validation-everything-flow.vercel.app/form-validation.js)
-- **Stylesheet:** [form-validation.css](https://email-validation-everything-flow.vercel.app/form-validation.css)
+- **JavaScript:** [form-validation.js](https://cdn.jsdelivr.net/gh/JiyashED/everything-flow-form-validation@01322e08a649467d45d4eabe656dbbd2725c8154/form-validation.js)
+- **Stylesheet:** [form-validation.css](https://cdn.jsdelivr.net/gh/JiyashED/everything-flow-form-validation@01322e08a649467d45d4eabe656dbbd2725c8154/form-validation.css)
 - **Source and documentation:** [GitHub repository](https://github.com/JiyashED/Email-validation-Everything-Flow)
 
 Use the two hosted asset URLs in the Webflow instructions below. The production deployment currently serves the logo and the latest validation script.
@@ -108,7 +108,7 @@ Give every field and error a unique ID, including when you have multiple forms o
 6. Upload or host `form-validation.js` at a public HTTPS URL. In Webflow's page or site custom code, add the script before `</body>`:
 
 ```html
-<script src="https://email-validation-everything-flow.vercel.app/form-validation.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/JiyashED/everything-flow-form-validation@01322e08a649467d45d4eabe656dbbd2725c8154/form-validation.js" defer></script>
 ```
 
 7. Style the error element and the `is-invalid` wrapper state to match your design. Publish the Webflow site and test the form on its published domain.
@@ -392,8 +392,8 @@ Adapt the selectors to the site's classes and design system.
 This feature is included in `form-validation.js`. Load both the script and the dropdown stylesheet on the page, using public HTTPS URLs in Webflow:
 
 ```html
-<link rel="stylesheet" href="https://email-validation-everything-flow.vercel.app/form-validation.css">
-<script src="https://email-validation-everything-flow.vercel.app/form-validation.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/JiyashED/everything-flow-form-validation@01322e08a649467d45d4eabe656dbbd2725c8154/form-validation.css">
+<script src="https://cdn.jsdelivr.net/gh/JiyashED/everything-flow-form-validation@01322e08a649467d45d4eabe656dbbd2725c8154/form-validation.js" defer></script>
 ```
 
 Inside a form marked `data-validate-form`, add the complete markup below. For Webflow, place it in an Embed element inside the Form Block's form. Replace the IDs if you have more than one form on the page, keeping each input's `aria-controls` matched to its listbox ID and each `aria-describedby` matched to its error ID. The `data-phone-options` attribute values must remain exactly as shown.

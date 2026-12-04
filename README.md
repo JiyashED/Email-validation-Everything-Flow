@@ -5,16 +5,16 @@ An attribute-based form validator for Webflow, Astro, and other websites. It pro
 - [Live form example](https://email-validation-everything-flow.vercel.app/)
 - [Complete Notion-ready setup and attribute guide](FORM-VALIDATION-NOTION.md)
 - [Short integration notes](FORM-VALIDATION.md)
-- [Hosted JavaScript](https://email-validation-everything-flow.vercel.app/form-validation.js)
-- [Hosted stylesheet](https://email-validation-everything-flow.vercel.app/form-validation.css)
+- [Hosted JavaScript](https://cdn.jsdelivr.net/gh/JiyashED/everything-flow-form-validation@01322e08a649467d45d4eabe656dbbd2725c8154/form-validation.js)
+- [Hosted stylesheet](https://cdn.jsdelivr.net/gh/JiyashED/everything-flow-form-validation@01322e08a649467d45d4eabe656dbbd2725c8154/form-validation.css)
 
 ## Add it to a site
 
 Load the stylesheet and deferred script on a page that contains the form:
 
 ```html
-<link rel="stylesheet" href="https://email-validation-everything-flow.vercel.app/form-validation.css">
-<script src="https://email-validation-everything-flow.vercel.app/form-validation.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/JiyashED/everything-flow-form-validation@01322e08a649467d45d4eabe656dbbd2725c8154/form-validation.css">
+<script src="https://cdn.jsdelivr.net/gh/JiyashED/everything-flow-form-validation@01322e08a649467d45d4eabe656dbbd2725c8154/form-validation.js" defer></script>
 ```
 
 Add `data-validate-form` to the form, `data-validate` to each required field, and an error element inside each `data-validate-field` wrapper:

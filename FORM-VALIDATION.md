@@ -2,9 +2,9 @@
 
 Live example: https://email-validation-everything-flow.vercel.app/
 
-Hosted script: https://email-validation-everything-flow.vercel.app/form-validation.js
+Hosted script: https://cdn.jsdelivr.net/gh/JiyashED/everything-flow-form-validation@01322e08a649467d45d4eabe656dbbd2725c8154/form-validation.js
 
-Hosted styles: https://email-validation-everything-flow.vercel.app/form-validation.css
+Hosted styles: https://cdn.jsdelivr.net/gh/JiyashED/everything-flow-form-validation@01322e08a649467d45d4eabe656dbbd2725c8154/form-validation.css
 
 The example at `/` uses the standalone `public/form-validation.js` script. Copy that file to your site and load it once with `<script src="/form-validation.js" defer></script>`. On Webflow, host the file at a public HTTPS URL and add the script tag before `</body>` in site or page custom code.
 
