@@ -8,6 +8,13 @@ Open the live example at [https://email-validation-everything-flow.vercel.app/](
 
 The example demonstrates a regular email field, business email field, searchable country and country-code dropdowns, phone number validation, a consent checkbox, and reCAPTCHA.
 
+- **Live example:** [Open the form](https://email-validation-everything-flow.vercel.app/)
+- **JavaScript:** [form-validation.js](https://email-validation-everything-flow.vercel.app/form-validation.js)
+- **Stylesheet:** [form-validation.css](https://email-validation-everything-flow.vercel.app/form-validation.css)
+- **Source and documentation:** [GitHub repository](https://github.com/JiyashED/Email-validation-Everything-Flow)
+
+Use the two hosted asset URLs in the Webflow instructions below. The production deployment currently serves the logo and the latest validation script.
+
 ## Current availability
 
 | Feature | Standalone script | Astro example |
