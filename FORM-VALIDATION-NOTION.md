@@ -4,7 +4,7 @@ A reusable, attribute-based form validator for Webflow, Astro, and other website
 
 ## Live example
 
-Open the local example at [http://127.0.0.1:54366/](http://127.0.0.1:54366/). This link works on the computer running the project's development server; it is not a public share link.
+Open the live example at [https://email-validation-everything-flow.vercel.app/](https://email-validation-everything-flow.vercel.app/).
 
 The example demonstrates a regular email field, business email field, searchable country and country-code dropdowns, phone number validation, a consent checkbox, and reCAPTCHA.
 
@@ -101,7 +101,7 @@ Give every field and error a unique ID, including when you have multiple forms o
 6. Upload or host `form-validation.js` at a public HTTPS URL. In Webflow's page or site custom code, add the script before `</body>`:
 
 ```html
-<script src="https://YOUR-DOMAIN.com/form-validation.js" defer></script>
+<script src="https://email-validation-everything-flow.vercel.app/form-validation.js" defer></script>
 ```
 
 7. Style the error element and the `is-invalid` wrapper state to match your design. Publish the Webflow site and test the form on its published domain.
@@ -372,7 +372,7 @@ Adapt the selectors to the site's classes and design system.
 
 ## Before sharing or publishing
 
-1. Host the script at a stable public HTTPS URL and use that URL in Webflow. The local preview URL and local file path are not accessible to the team over the internet.
+1. Use the hosted script and stylesheet URLs in this guide, or host your own copies at stable public HTTPS URLs.
 2. Test an empty submission and confirm that every required field shows its own message.
 3. Test malformed email, a personal email in the business field, and any phone pattern your project uses.
 4. Leave reCAPTCHA unchecked to check its error, then complete it and submit again.
@@ -385,8 +385,8 @@ Adapt the selectors to the site's classes and design system.
 This feature is included in `form-validation.js`. Load both the script and the dropdown stylesheet on the page, using public HTTPS URLs in Webflow:
 
 ```html
-<link rel="stylesheet" href="https://YOUR-DOMAIN.com/form-validation.css">
-<script src="https://YOUR-DOMAIN.com/form-validation.js" defer></script>
+<link rel="stylesheet" href="https://email-validation-everything-flow.vercel.app/form-validation.css">
+<script src="https://email-validation-everything-flow.vercel.app/form-validation.js" defer></script>
 ```
 
 Inside a form marked `data-validate-form`, add the complete markup below. For Webflow, place it in an Embed element inside the Form Block's form. Replace the IDs if you have more than one form on the page, keeping each input's `aria-controls` matched to its listbox ID and each `aria-describedby` matched to its error ID. The `data-phone-options` attribute values must remain exactly as shown.
