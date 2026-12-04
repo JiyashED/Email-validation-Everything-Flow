@@ -6,10 +6,9 @@ interface Props {
 const { render = true } = Astro.props;
 ---
 {render && <div class="contact-example_wrap">
-  <div class="contact-example_brand"><img src="/everything-flow-logo.svg" alt="Everything Flow" /></div>
   <div class="contact-example_card">
     <div class="contact-example_intro">
-      <div class="contact-example_badge"><span></span> LIVE FORM EXAMPLE</div>
+      <div class="contact-example_brand"><img src="/everything-flow-logo.svg" alt="Everything Flow" /></div>
       <h1>Let's start a<br /><em>conversation.</em></h1>
       <p>Have something in mind? Tell us a little about yourself and we’ll take it from there.</p>
     </div>
@@ -44,11 +43,9 @@ const { render = true } = Astro.props;
   * { box-sizing: border-box; }
   body { margin: 0; background: #f3f2ee; color: #242620; font-family: Arial, sans-serif; }
   .contact-example_wrap { min-height: 100svh; padding: 5rem 1.5rem 2rem; }
-  .contact-example_brand { max-width: 48rem; margin: 0 auto 1.75rem; }
+  .contact-example_brand { margin-bottom: 1.75rem; }
   .contact-example_brand img { display: block; width: 9.5rem; height: auto; }
   .contact-example_card { max-width: 48rem; margin: auto; background: #fff; border: .0625rem solid #e6e5de; border-radius: .75rem; padding: 3.75rem 4.25rem; box-shadow: 0 1rem 3rem #26291d08; }
-  .contact-example_badge { display: inline-flex; gap: .5rem; align-items: center; padding: .55rem .7rem; border: .0625rem solid #e6e8df; border-radius: .3rem; color: #747c69; font-size: .625rem; font-weight: 700; letter-spacing: .1em; }
-  .contact-example_badge span { width: .4rem; height: .4rem; border-radius: 50%; background: #87a46c; }
   .contact-example_intro h1 { margin: 1.6rem 0 1rem; font-family: Georgia, serif; font-weight: 400; font-size: clamp(2.9rem, 6vw, 4.5rem); line-height: 1.03; letter-spacing: -.045em; }
   .contact-example_intro h1 em { color: #839b70; font-weight: 400; }
   .contact-example_intro p { max-width: 36ch; margin: 0; color: #7a7e74; font-size: .95rem; line-height: 1.65; }
